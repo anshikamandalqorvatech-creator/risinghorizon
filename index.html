@@ -724,7 +724,8 @@
             }
 
             .what-img {
-                border-radius: 0;
+                border-radius: 2%;
+                border: 3px solid #1f2a5c
             }
         }
 
@@ -1608,6 +1609,300 @@
                 z-index: 1000
             }
         }
+
+        /* Card style taken from home2, with this page's button colours */
+        .srv-grid>li,
+        .blog li a {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-sizing: border-box;
+            padding: 18px;
+            background: #fff;
+            border: 3px solid #1f2a5c;
+            border-radius: 32px;
+            box-shadow: 0 8px 0 #1f2a5c;
+            text-align: left
+        }
+
+        .srv-grid>li img,
+        .blog li .blog-pic {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 20px
+        }
+
+        .srv-grid p,
+        .blog li p {
+            margin: 0 0 16px
+        }
+
+        .card-btn,
+        .blog li b {
+            margin-top: auto;
+            padding: 9px 24px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .card-btn:hover,
+        .blog li a:hover b {
+            /* background: #fff */
+        }
+
+        .blog ul {
+            margin-bottom: 8px
+        }
+    </style>
+    <style>
+        /* Diagnosis cards, as in home2 */
+        .help .help-list {
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: 1fr;
+            gap: 22px
+        }
+
+        .help .help-list li:nth-child(n) {
+            --bg: #eaf6fd;
+            --edge: #bfdff3;
+            grid-column: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--bg);
+            border: 3px solid var(--edge);
+            border-radius: 40px;
+            box-shadow: 0 7px 0 var(--edge);
+            outline: 2px dashed var(--edge);
+            outline-offset: -11px;
+            padding: 8px 15px;
+            line-height: 1.4;
+            overflow-wrap: anywhere
+        }
+
+        .help .help-list li:nth-child(4n+2),
+        .help .help-list li:nth-child(4n+3) {
+            --bg: #fdf5f2;
+            --edge: #f3cfc4
+        }
+
+        .help .help-list img {
+            box-sizing: content-box;
+            /* width: 77px; */
+            /* height: 77px; */
+            object-fit: contain;
+            /* padding: 4px; */
+            /* background: #fff; */
+            /* border: 3px solid var(--edge); */
+            /* border-radius: 50%; */
+            margin: 0 auto 14px
+        }
+
+        @media(max-width:480px) {
+            .help .help-list {
+                grid-template-columns: 1fr
+            }
+
+            .help .help-list li:nth-child(odd) {
+                --bg: #eaf6fd;
+                --edge: #bfdff3
+            }
+
+            .help .help-list li:nth-child(even) {
+                --bg: #fdf5f2;
+                --edge: #f3cfc4
+            }
+        }
+    </style>
+    <style>
+        .faq {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 56px 18px;
+            color: #1f2a5c;
+            font-family: 'Baloo 2', sans-serif
+        }
+
+        .faq h2 {
+            margin: 0 0 28px;
+            text-align: center;
+            font-size: clamp(30px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .faq details {
+            margin-bottom: 18px;
+            padding: 16px 22px;
+            background: #fff;
+            border: 3px solid #1f2a5c;
+            border-radius: 24px;
+            box-shadow: 0 6px 0 #1f2a5c
+        }
+
+        .faq summary {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: center;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            list-style: none
+        }
+
+        .faq summary::-webkit-details-marker {
+            display: none
+        }
+
+        .faq summary::after {
+            content: "+";
+            flex: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ff9a1f;
+            text-align: center;
+            line-height: 32px
+        }
+
+        .faq details[open] summary::after {
+            content: "−"
+        }
+
+        .faq p {
+            margin: 12px 0 0;
+            font-size: 16px;
+            line-height: 1.6
+        }
+    </style>
+    <style>
+        .home-tm {
+            padding: 56px 0;
+            text-align: center;
+            color: #1f2a5c;
+            background: #fffdf8;
+            font-family: 'Baloo 2', sans-serif
+        }
+
+        .home-tm h2 {
+            margin: 0 18px 28px;
+            font-size: clamp(30px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .home-tm-track {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 18px
+        }
+
+        .home-tm figure {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 26px 28px;
+            background: #fff;
+            border: 3px dashed #ffc21c;
+            border-radius: 24px;
+            font-size: 17px;
+            line-height: 1.7
+        }
+
+        .home-tm blockquote {
+            margin: 0
+        }
+
+        .home-tm figcaption {
+            font-weight: 700;
+            line-height: 1.35
+        }
+
+        .home-tm figcaption span {
+            display: block;
+            font-weight: 400;
+            font-size: 15px
+        }
+
+        .home-tm>a {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 13px 34px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        @media(max-width:800px) {
+            .home-tm-track {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-padding: 0 18px;
+                gap: 16px;
+                padding-bottom: 12px
+            }
+
+            .home-tm figure {
+                flex: 0 0 85%;
+                scroll-snap-align: start
+            }
+        }
+    </style>
+    <style>
+        /* FAQ: heading on the left, questions on the right */
+        .faq {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 48px;
+            align-items: start;
+            max-width: 1150px
+        }
+
+        .faq h2 {
+            margin: 0;
+            text-align: left
+        }
+
+        .faq>div {
+            border-top: 2px solid rgba(31, 42, 92, .2)
+        }
+
+        .faq details {
+            margin: 0;
+            padding: 20px 4px;
+            background: none;
+            border: 0;
+            border-bottom: 2px solid rgba(31, 42, 92, .2);
+            border-radius: 0;
+            box-shadow: none
+        }
+
+        @media(max-width:800px) {
+            .faq {
+                grid-template-columns: 1fr;
+                gap: 24px
+            }
+
+            .faq h2 {
+                text-align: center
+            }
+        }
     </style>
 </head>
 
@@ -1772,45 +2067,31 @@
                 <h2>Our Services</h2>
                 <ul class="srv-grid">
                     <li>
-                        <a class="srv-card" href="#"
-                            aria-label="Learn more about Occupational Therapy Initial Assessments">
-                            <img alt=""
-                                src="https://plus.unsplash.com/premium_photo-1747608208489-4b68e2433588?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
-                            <span class="srv-over">
-                                <span class="srv-more">Learn more</span>
-                                <span class="srv-name">Occupational Therapy Initial Assessments</span>
-                            </span>
-                        </a>
+                        <img alt=""
+                            src="https://plus.unsplash.com/premium_photo-1747608208489-4b68e2433588?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
                         <h3>Occupational Therapy Initial Assessments</h3>
                         <p>Comprehensive Occupational Therapy assessments conducted in school, nursery, or home settings
-                            to understand individual needs. </p>
+                            to understand individual needs.</p>
+                        <a class="card-btn" href="#"
+                            aria-label="Learn more about Occupational Therapy Initial Assessments">Learn more</a>
                     </li>
                     <li>
-                        <a class="srv-card" href="#"
-                            aria-label="Learn more about Bespoke Occupational Therapy Interventions">
-                            <img alt=""
-                                src="https://primary.jwwb.nl/pexels/86/8613144.jpeg?enable-io=true&crop=1.3333%3A1&">
-                            <span class="srv-over">
-                                <span class="srv-more">Learn more</span>
-                                <span class="srv-name">Bespoke Occupational Therapy Interventions</span>
-                            </span>
-                        </a>
+                        <img alt=""
+                            src="https://primary.jwwb.nl/pexels/86/8613144.jpeg?enable-io=true&crop=1.3333%3A1&">
                         <h3>Bespoke Occupational Therapy Interventions</h3>
                         <p>Customised Occupational Therapy intervention plans designed to address specific challenges
                             and promote development.</p>
+                        <a class="card-btn" href="#"
+                            aria-label="Learn more about Bespoke Occupational Therapy Interventions">Learn more</a>
                     </li>
                     <li>
-                        <a class="srv-card" href="#" aria-label="Learn more about EHCP Assessments &amp; Reports">
-                            <img alt=""
-                                src="https://primary.jwwb.nl/pexels/85/8501697.jpeg?enable-io=true&crop=1.3333%3A1&">
-                            <span class="srv-over">
-                                <span class="srv-more">Learn more</span>
-                                <span class="srv-name">EHCP Assessments &amp; Reports</span>
-                            </span>
-                        </a>
+                        <img alt=""
+                            src="https://primary.jwwb.nl/pexels/85/8501697.jpeg?enable-io=true&crop=1.3333%3A1&">
                         <h3>EHCP Assessments &amp; Reports</h3>
                         <p>Education, Health and Care Plan (EHCP) provisions delivered for children who already have a
                             plan, based within Kent and Bexley.</p>
+                        <a class="card-btn" href="#" aria-label="Learn more about EHCP Assessments &amp; Reports">Learn
+                            more</a>
                     </li>
                 </ul>
                 <a class="srv-all" href="#">View all services</a>
@@ -1904,7 +2185,7 @@
             <ul>
                 <li><a href="#">
                         <img class="blog-pic" alt=""
-                            src="https://primary.jwwb.nl/pexels/86/8613144.jpeg?enable-io=true&crop=1.3333%3A1&">
+                            src="https://plus.unsplash.com/premium_photo-1682088221085-a99b7aa535b0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
                         <small class="blog-meta"><time>18 December 2026</time> | 4 min read</small>
                         <h3>Helping your child with handwriting</h3>
                         <p>Simple games that build grip strength and pencil control.</p>
@@ -1912,7 +2193,7 @@
                     </a></li>
                 <li><a href="#">
                         <img class="blog-pic" alt=""
-                            src="https://primary.jwwb.nl/pexels/85/8501697.jpeg?enable-io=true&crop=1.3333%3A1&">
+                            src="https://plus.unsplash.com/premium_photo-1739740903163-f02a1e550418?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
                         <small class="blog-meta"><time>4 December 2026</time> | 5 min read</small>
                         <h3>Sensory-friendly routines at home</h3>
                         <p>Small changes that can make mornings and bedtimes calmer.</p>
@@ -1920,7 +2201,7 @@
                     </a></li>
                 <li><a href="#">
                         <img class="blog-pic" alt=""
-                            src="https://primary.jwwb.nl/pexels/15/15543127.jpeg?enable-io=true&crop=1.3307%3A1&">
+                            src="https://plus.unsplash.com/premium_photo-1701984401462-f1c709ce722e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
                         <small class="blog-meta"><time>20 November 2026</time> | 3 min read</small>
                         <h3>Learning through play</h3>
                         <p>How everyday play supports coordination and confidence.</p>
@@ -1932,6 +2213,59 @@
         <svg class="blog-wave down" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none">
             <path d="M0 80V40Q150 0 300 40T600 40T900 40T1200 40V80Z" />
         </svg>
+    </section>
+
+    <section class="home-tm" aria-labelledby="tm-title">
+        <h2 id="tm-title">What families say</h2>
+        <div class="home-tm-track" tabindex="0" role="group" aria-label="Testimonials">
+            <figure>
+                <blockquote>“Getting dressed used to be a daily struggle. The simple steps we were shown have made our
+                    mornings much calmer.”</blockquote>
+                <figcaption>Sarah Thompson<span>Parent of young person</span></figcaption>
+            </figure>
+            <figure>
+                <blockquote>“The therapist explained everything clearly and gave us ideas we could easily try at home.”
+                </blockquote>
+                <figcaption>James Harrison<span>Parent of young person</span></figcaption>
+            </figure>
+            <figure>
+                <blockquote>“My child enjoys the activities and has grown more confident about having a go at
+                    handwriting.”</blockquote>
+                <figcaption>Emma Wilson<span>Parent of young person</span></figcaption>
+            </figure>
+        </div>
+        <a href="testimonials.html">All testimonials</a>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div>
+            <details>
+                <summary>Where do you provide Occupational Therapy?</summary>
+                <p>We are a mobile service and provide support within the client’s home, school or nursery, in Kent and
+                    Bexley.</p>
+            </details>
+            <details>
+                <summary>What services do you offer?</summary>
+                <p>We provide assessment, intervention, training and consultancy services to children and young people
+                    and their families, schools and local authorities.</p>
+            </details>
+            <details>
+                <summary>What happens in an assessment?</summary>
+                <p>We look at how a child completes day-to-day activities, such as dressing, mealtimes and using
+                    cutlery, handwriting, bathing, tooth brushing and toileting hygiene.</p>
+            </details>
+            <details>
+                <summary>Which diagnoses and difficulties do you support?</summary>
+                <p>These include autism, ADHD/ADD, Down syndrome, DCD (dyspraxia), handwriting difficulties, global
+                    developmental delay, sensory processing differences and cerebral palsy.</p>
+            </details>
+            <details>
+                <summary>Do you help with EHCPs?</summary>
+                <p>Yes. We deliver Education, Health and Care Plan (EHCP) provision for children who already have a plan
+                    and are based within Kent and Bexley.</p>
+            </details>
+        </div>
     </section>
 
     <img class="pre-cta" alt=""
