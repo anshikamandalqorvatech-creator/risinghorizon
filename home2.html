@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rising Horizons</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --g: #3d3a63;
+            --o: #ffc49b;
+            --y: #fff0b3;
+            --s: #cbe8f7;
+            --k: #f9cfe0;
+            --c: #fffcf8
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font: 18px/1.6 Nunito, Arial, sans-serif;
+            background: var(--c);
+            color: var(--g)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fredoka, Arial, sans-serif;
+            line-height: 1.15;
+            text-wrap: balance
+        }
+
+        h1 {
+            font-size: clamp(42px, 6.5vw, 70px)
+        }
+
+        h2 {
+            font-size: clamp(32px, 4vw, 50px);
+            margin-bottom: 22px
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 8px
+        }
+
+        p+p {
+            margin-top: 16px
+        }
+
+        a {
+            color: inherit
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        ul {
+            list-style: none
+        }
+
+        :focus-visible {
+            outline: 4px solid #2457d6;
+            outline-offset: 3px
+        }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%)
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 24px
+        }
+
+        section {
+            padding: 80px 0
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center
+        }
+
+        header {
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            /* border-bottom: 4px solid var(--o) */
+        }
+
+        header .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            min-height: 84px
+        }
+
+        header img {
+            width: 92px
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-left: auto
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 800;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 16px
+        }
+
+        nav a:hover {
+            background: var(--y)
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--o);
+            border: 3px solid var(--g);
+            border-radius: 40px;
+            padding: 12px 26px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 5px 0 var(--g)
+        }
+
+        .btn:hover {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 var(--g)
+        }
+
+        .btn.alt {
+            background: #fff
+        }
+
+        .btn.alt:hover {
+            background: var(--y)
+        }
+
+        #menu {
+            display: none;
+            margin-left: auto;
+            font: 800 16px Nunito;
+            background: var(--y);
+            color: var(--g);
+            border: 3px solid var(--g);
+            border-radius: 30px;
+            padding: 8px 18px
+        }
+
+        .hero {
+            background: #eaf6fd;
+            text-align: center;
+            padding: 72px 24px 56px;
+            position: relative;
+            overflow: hidden;
+            margin-top: -30px;
+        }
+
+        .hero p {
+            max-width: 40em;
+            margin: 22px auto 30px
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            align-items: center;
+            position: relative
+        }
+
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            background: var(--y);
+            border-radius: 50%;
+            top: -50px;
+            left: -40px
+        }
+
+        .hero:after {
+            background: var(--k);
+            left: auto;
+            right: -30px;
+            top: 80px;
+            width: 130px;
+            height: 130px;
+            border-radius: 30px;
+            transform: rotate(20deg)
+        }
+
+        .hero h1,
+        .hero p {
+            position: relative;
+            z-index: 1
+        }
+
+        .snaps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1100px;
+            margin: 56px auto 0;
+            position: relative;
+            z-index: 1
+        }
+
+        .snaps img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border: 10px solid #fff;
+            border-radius: 24px;
+            transform: rotate(-4deg)
+        }
+
+        .snaps img:nth-child(2) {
+            transform: rotate(3deg) translateY(16px)
+        }
+
+        .snaps img:nth-child(3) {
+            transform: rotate(-2deg)
+        }
+
+        .facts {
+            background: #fdf5f2
+        }
+
+        .facts ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 16px;
+            padding-block: 24px;
+            text-align: center
+        }
+
+        .facts b {
+            display: block;
+            font: 600 24px Fredoka
+        }
+
+        .pic {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 45% 55% 50% 50%/55% 45% 55% 45%;
+            border: 10px solid var(--k)
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px
+        }
+
+        .row {
+            background: var(--s);
+            border: 3px solid var(--g);
+            border-radius: 32px;
+            padding: 18px;
+            box-shadow: 0 8px 0 var(--g)
+        }
+
+        .row:nth-child(2) {
+            background: var(--y)
+        }
+
+        .row:nth-child(3) {
+            background: var(--k)
+        }
+
+        .row img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 18px
+        }
+
+        .row a {
+            display: inline-block;
+            margin-top: 14px;
+            font-weight: 800
+        }
+
+        .dark {
+            background: #fdf5f2
+        }
+
+        .dark ol {
+            list-style: none;
+            counter-reset: n;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px
+        }
+
+        .dark li {
+            counter-increment: n;
+            background: #fff;
+            border-radius: 32px;
+            padding: 28px
+        }
+
+        .dark li:before {
+            content: counter(n);
+            display: grid;
+            place-items: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--y);
+            font: 700 30px Fredoka;
+            margin-bottom: 16px
+        }
+
+        .lilac {
+            text-align: center
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px
+        }
+
+        .tags li {
+            background: var(--s);
+            border-radius: 50px;
+            padding: 16px 26px;
+            font-weight: 800
+        }
+
+        #about {
+            background: #eaf6fd
+        }
+
+        #about .two {
+            align-items: start
+        }
+
+        .posts li a {
+            display: block;
+            background: #fff;
+            border-left: 12px solid var(--o);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 16px;
+            text-decoration: none
+        }
+
+        .cta {
+            background: var(--k);
+            text-align: center
+        }
+
+        .cta p {
+            max-width: 40em;
+            margin: 0 auto 28px
+        }
+
+        footer {
+            background: var(--g);
+            color: #fff;
+            padding: 56px 0 30px
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px
+        }
+
+        footer .btn {
+            color: var(--g)
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            background: #fff;
+            border-radius: 24px;
+            padding: 20px;
+            margin: 36px 0
+        }
+
+        .badges img {
+            height: 64px
+        }
+
+        @media(max-width:900px) {
+
+            .two,
+            .cards,
+            .dark ol,
+            .cols {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .snaps {
+                gap: 10px
+            }
+
+            .snaps img {
+                border-width: 4px;
+                border-radius: 12px
+            }
+
+            section {
+                padding: 56px 0
+            }
+
+            #menu {
+                display: block
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-bottom: 16px
+            }
+
+            nav.open {
+                display: flex
+            }
+
+            header .btn {
+                display: none
+            }
+        }
+
+        .tags img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            margin: 0 auto 8px
+        }
+
+        .tags li {
+            border-radius: 24px;
+            flex: 0 1 250px
+        }
+
+        .posts li a {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            column-gap: 20px
+        }
+
+        .posts a img {
+            grid-row: span 3;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px
+        }
+
+        .posts h3 {
+            font-size: 21px
+        }
+
+        .deco {
+            margin: 0 auto;
+            width: 100%
+        }
+
+        @media(max-width:600px) {
+            .posts li a {
+                grid-template-columns: 1fr
+            }
+
+            .posts a img {
+                grid-row: auto;
+                margin-bottom: 12px
+            }
+        }
+
+        @media(min-width:901px) {
+            nav {
+                margin: 0 auto 0 0
+            }
+        }
+
+        .tags li:nth-child(even) {
+            background: #ffe0cc
+        }
+
+        @media(min-width:1100px) {
+            .tags li:nth-child(odd) {
+                background: var(--s)
+            }
+
+            .tags li:nth-child(8n+2),
+            .tags li:nth-child(8n+4),
+            .tags li:nth-child(8n+5),
+            .tags li:nth-child(8n+7) {
+                background: #ffe0cc
+            }
+
+            .tags li:nth-child(8n+6),
+            .tags li:nth-child(8n) {
+                background: var(--s)
+            }
+        }
+
+        .cards .row {
+            background: #fff
+        }
+
+        .help {
+            background: #fdf5f2
+        }
+
+        .help .wrap {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 56px;
+            align-items: start
+        }
+
+        .help-intro .btn {
+            margin-top: 28px
+        }
+
+        .help-steps {
+            list-style: none;
+            counter-reset: step;
+            background: #fff;
+            border: 3px solid var(--g);
+            border-radius: 32px;
+            box-shadow: 0 8px 0 var(--g);
+            padding: 8px 32px
+        }
+
+        .help-steps li {
+            counter-increment: step;
+            display: grid;
+            grid-template-columns: 52px 1fr;
+            column-gap: 20px;
+            padding: 28px 0
+        }
+
+        .help-steps li+li {
+            border-top: 2px solid #e4e2ee
+        }
+
+        .help-steps li::before {
+            content: counter(step);
+            grid-row: span 2;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--g);
+            color: #fff;
+            font: 700 24px Fredoka, Arial, sans-serif
+        }
+
+        @media(max-width:900px) {
+            .help .wrap {
+                grid-template-columns: 1fr;
+                gap: 36px
+            }
+        }
+
+        @media(max-width:500px) {
+            .help-steps {
+                padding: 4px 20px
+            }
+
+            .help-steps li {
+                grid-template-columns: 1fr
+            }
+
+            .help-steps li::before {
+                grid-row: auto;
+                margin-bottom: 12px
+            }
+        }
+
+        .lilac .tags {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 22px
+        }
+
+        .lilac .tags li {
+            --bg: #eaf6fd;
+            --edge: #bfdff3;
+            background: var(--bg);
+            border: 3px solid var(--edge);
+            border-radius: 40px;
+            box-shadow: 0 7px 0 var(--edge);
+            outline: 2px dashed var(--edge);
+            outline-offset: -11px;
+            padding: 10px 15px;
+            line-height: 1.4;
+            overflow-wrap: anywhere
+        }
+
+        .lilac .tags img {
+            width: 77px;
+            height: auto;
+            padding: 4px;
+            background: #fff;
+            border: 3px solid var(--edge);
+            border-radius: 50%;
+            margin: 0 auto 16px
+        }
+
+        @media(min-width:901px) {
+
+            .lilac .tags li:nth-child(8n+1),
+            .lilac .tags li:nth-child(8n+3),
+            .lilac .tags li:nth-child(8n+6),
+            .lilac .tags li:nth-child(8n) {
+                --bg: #eaf6fd;
+                --edge: #bfdff3
+            }
+
+            .lilac .tags li:nth-child(8n+2),
+            .lilac .tags li:nth-child(8n+4),
+            .lilac .tags li:nth-child(8n+5),
+            .lilac .tags li:nth-child(8n+7) {
+                --bg: #fdf5f2;
+                --edge: #f3cfc4
+            }
+        }
+
+        @media(max-width:900px) {
+            .lilac .tags {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .lilac .tags li:nth-child(4n+1),
+            .lilac .tags li:nth-child(4n) {
+                --bg: #eaf6fd;
+                --edge: #bfdff3
+            }
+
+            .lilac .tags li:nth-child(4n+2),
+            .lilac .tags li:nth-child(4n+3) {
+                --bg: #fdf5f2;
+                --edge: #f3cfc4
+            }
+        }
+
+        @media(max-width:480px) {
+            .lilac .tags {
+                grid-template-columns: 1fr
+            }
+
+            .lilac .tags li:nth-child(odd) {
+                --bg: #eaf6fd;
+                --edge: #bfdff3
+            }
+
+            .lilac .tags li:nth-child(even) {
+                --bg: #fdf5f2;
+                --edge: #f3cfc4
+            }
+        }
+
+        .news-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 36px
+        }
+
+        .news-head h2 {
+            margin: 0
+        }
+
+        .news {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px
+        }
+
+        .news a {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #fff;
+            border: 3px solid var(--g);
+            border-radius: 32px;
+            box-shadow: 0 8px 0 var(--g);
+            padding: 18px;
+            text-decoration: none
+        }
+
+        .news a:hover h3 {
+            text-decoration: underline
+        }
+
+        .news img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 18px
+        }
+
+        .news small {
+            margin-top: auto;
+            padding-top: 14px;
+            font-size: 15px
+        }
+
+        @media(max-width:900px) {
+            .news {
+                grid-template-columns: 1fr
+            }
+        }
+
+        footer {
+            background: #1f2a5c
+        }
+
+        section.cta {
+            background: #eaf6fd
+        }
+
+        @media(prefers-reduced-motion:no-preference) {
+            .hero h1 {
+                animation: from-left .9s ease-out both
+            }
+
+            .hero p {
+                animation: from-right .9s ease-out .2s both
+            }
+
+            .hero .links {
+                animation: from-bottom .8s ease-out .5s both
+            }
+        }
+
+        @keyframes from-left {
+            from {
+                opacity: 0;
+                transform: translateX(-80px)
+            }
+        }
+
+        @keyframes from-right {
+            from {
+                opacity: 0;
+                transform: translateX(80px)
+            }
+        }
+
+        @keyframes from-bottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px)
+            }
+        }
+
+        footer {
+            border-top: 6px solid var(--o);
+            padding: 64px 0 28px
+        }
+
+        footer .cols {
+            grid-template-columns: 2fr 1fr 1.3fr;
+            gap: 48px
+        }
+
+        footer h3 {
+            color: var(--o);
+            margin-bottom: 16px
+        }
+
+        .foot-brand h3 {
+            color: #fff;
+            font-size: 34px
+        }
+
+        .foot-brand p {
+            max-width: 26em
+        }
+
+        footer .foot-brand .btn {
+            margin-top: 8px;
+            border-color: #fff;
+            box-shadow: 0 5px 0 #8f9ac9
+        }
+
+        .foot-links a {
+            display: block;
+            width: fit-content;
+            padding: 4px 0;
+            text-decoration: none
+        }
+
+        footer a:not(.btn):hover {
+            color: var(--o);
+            text-decoration: underline
+        }
+
+        footer .badges {
+            background: none;
+            padding: 0;
+            margin: 44px 0 32px;
+            align-items: center
+        }
+
+        footer .badges img {
+            height: 76px;
+            padding: 10px 18px;
+            background: #fff;
+            border-radius: 18px
+        }
+
+        .foot-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, .2);
+            padding-top: 24px;
+            font-size: 16px
+        }
+
+        @media(max-width:900px) {
+            footer .cols {
+                grid-template-columns: 1fr;
+                gap: 32px
+            }
+        }
+
+        #menu {
+            width: 52px;
+            height: 46px;
+            padding: 0;
+            border-radius: 14px;
+            cursor: pointer
+        }
+
+        #menu span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            margin: 5px auto;
+            border-radius: 3px;
+            background: var(--g);
+            transition: transform .2s, opacity .2s
+        }
+
+        #menu[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg)
+        }
+
+        #menu[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0
+        }
+
+        #menu[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg)
+        }
+
+        @media(max-width:900px) {
+            header nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                padding: 8px 24px 16px;
+                border-bottom: 4px solid var(--o);
+                box-shadow: 0 12px 24px rgba(31, 42, 92, .18);
+                max-height: calc(100vh - 100px);
+                flex-wrap: nowrap;
+                overflow-y: auto
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+    <header>
+        <div class="wrap"><img
+                src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/chatgpt-image-apr-22-2026-09_36_00-am-high.png?enable-io=true&width=200"
+                alt="Rising Horizons"><button id="menu" aria-expanded="false"
+                onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))"
+                aria-label="Menu"><span></span><span></span><span></span></button>
+            <nav
+                onclick="this.classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded','false')">
+                <a href="#top">Home</a><a href="#">Pages</a><a href="#services">Our Services</a><a
+                    href="#">Projects</a><a href="#">Shop</a><a href="#blog">Blog</a><a href="#contact">Contact Us</a>
+            </nav><a class="btn" href="#contact" style="    padding: 10px 17px;
+    font-size: 15px;
+">Book a
+                free consultation</a>
+        </div>
+    </header>
+    <main>
+        <div class="hero">
+            <h1>Rising Horizons:<br>Empowering Every Child</h1>
+            <p>Welcome to Rising Horizons, where we believe in unlocking every child's full potential. Discover how our
+                dedicated paediatric occupational therapy services can make a difference in the lives of children and
+                young people, both in schools and at home. We are committed to quality and providing exceptional support
+                to help children thrive.</p>
+            <div class="links"><a class="btn" href="#contact">Book a free consultation</a><a class="btn alt"
+                    href="#about">About us</a>
+            </div>
+            <div class="snaps"><img src="https://primary.jwwb.nl/pexels/86/8613144.jpeg?enable-io=true&crop=1.3333%3A1&"
+                    alt=""><img
+                    src="https://primary.jwwb.nl/pexels/69/6951795.jpeg?enable-io=true&crop=1.3333%3A1%2Coffset-y60&width=900"
+                    alt="People smiling together"><img
+                    src="https://primary.jwwb.nl/pexels/85/8501697.jpeg?enable-io=true&crop=1.3333%3A1&" alt=""></div>
+        </div>
+        <div class="facts">
+            <ul class="wrap">
+                <li><b>Free consultation</b>Talk to us before you commit</li>
+                <li><b>School and home</b>Support where your child needs it</li>
+                <li><b>Children and young people</b>Dedicated paediatric therapy</li>
+            </ul>
+        </div>
+        <section>
+            <div class="wrap two">
+                <div>
+                    <h2>What do Paediatric Occupational therapists do?</h2>
+                    <p>Paediatric occupational therapists help children develop independence through everyday activities
+                        involving self-care, productivity and leisure. They address challenges such as handwriting,
+                        sensory sensitivity, tooth brushing, using scissors and motor planning.</p>
+                    <p>Through holistic assessments and playful, purposeful activities, OTs work collaboratively with
+                        children, parents and schools to develop personalised strategies that improve children's
+                        confidence, participation and independence.</p>
+                    <h3 style="margin-top:32px">What do our therapists help with?</h3>
+                    <p>Handwriting, using scissors, tooth brushing, copying from the blackboard and sensitivity to
+                        touch.</p>
+                    <p><a class="btn alt" href="#about">Learn more</a></p>
+                </div><img class="pic"
+                    src="https://plus.unsplash.com/premium_photo-1683133426133-729423c95f32?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                    alt="People smiling together">
+            </div>
+        </section>
+        <section class="mint" id="services">
+            <div class="wrap">
+                <h2>Our Services</h2>
+                <div class="cards">
+                    <article class="row"><img
+                            src="https://plus.unsplash.com/premium_photo-1747608208489-4b68e2433588?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="">
+                        <h3>Occupational Therapy Initial Assessments</h3>
+                        <div>
+                            <p>Comprehensive Occupational Therapy assessments conducted in school, nursery, or home
+                                settings to understand individual needs.</p><a class="btn alt" href="#">Learn more<span
+                                    class="sr">
+                                    about Occupational Therapy Initial Assessments</span></a>
+                        </div>
+                    </article>
+                    <article class="row"><img
+                            src="https://primary.jwwb.nl/pexels/86/8613144.jpeg?enable-io=true&crop=1.3333%3A1&" alt="">
+                        <h3>Bespoke Occupational Therapy Interventions</h3>
+                        <div>
+                            <p>Customised Occupational Therapy intervention plans designed to address specific
+                                challenges and promote development.</p><a class="btn alt" href="#">Learn more<span
+                                    class="sr"> about
+                                    Bespoke Occupational Therapy Interventions</span></a>
+                        </div>
+                    </article>
+                    <article class="row"><img
+                            src="https://primary.jwwb.nl/pexels/85/8501697.jpeg?enable-io=true&crop=1.3333%3A1&" alt="">
+                        <h3>EHCP Assessments &amp; Reports</h3>
+                        <div>
+                            <p>Education, Health and Care Plan (EHCP) provisions delivered for children who already have
+                                a plan, based within Kent and Bexley.</p><a class="btn alt" href="#">Learn more<span
+                                    class="sr"> about
+                                    EHCP Assessments &amp; Reports</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p><a class="btn" href="#">View all services</a></p>
+            </div>
+        </section>
+        <section class="help">
+            <div class="wrap">
+                <div class="help-intro">
+                    <h2>How we can help</h2>
+                    <p>Rising Horizons provides Paediatric Occupational Therapy services in Kent. We are a mobile
+                        service and provide support within the client’s home, school or nursery. We provide assessment,
+                        intervention, training and consultancy services to children and young people and their families,
+                        schools and local authorities in Kent and Bexley.</p>
+                    <a class="btn" href="#contact">Book a free consultation</a>
+                </div>
+                <ol class="help-steps">
+                    <li>
+                        <h3>Everyday activities</h3>
+                        <p>We complete comprehensive Occupational Therapy assessments to analyse how a child completes
+                            day-to-day activities (functional skills), including dressing, mealtimes and using cutlery,
+                            handwriting, bathing or showering, tooth brushing, toileting hygiene and sleep.</p>
+                    </li>
+                    <li>
+                        <h3>Skills and senses</h3>
+                        <p>We assess gross motor skills, fine motor skills, coordination, posture, attention and focus,
+                            and sensory differences within the school or home setting. This helps us understand
+                            strengths and areas of difficulty within functional skills, and support children
+                            accordingly.</p>
+                    </li>
+                    <li>
+                        <h3>Intervention</h3>
+                        <p>We deliver occupation-focused interventions to families and children.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+        <section class="lilac">
+            <div class="wrap">
+                <h2>Who we support</h2>
+                <p>We support children and young people with various diagnoses, strengths and difficulties, such as:</p>
+                <ul class="tags">
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon2.png"
+                            alt="">ASD</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon3.png"
+                            alt="">ADHD/ADD</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon1.png"
+                            alt="">Down Syndrome</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon5.png"
+                            alt="">DCD (previously known as Dyspraxia)</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon6.png"
+                            alt="">Handwriting Difficulties</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon4.png"
+                            alt="">Global Developmental Delay</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon7.png"
+                            alt="">Sensory Processing Differences</li>
+                    <li><img src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2020/06/service-icon8.png"
+                            alt="">Cerebral Palsy</li>
+                </ul>
+            </div>
+        </section>
+        <section id="about">
+            <div class="wrap two">
+                <div>
+                    <h2>What is Occupational Therapy?</h2><img class="pic"
+                        src="https://primary.jwwb.nl/pexels/15/15543127.jpeg?enable-io=true&crop=1.3307%3A1&"
+                        alt="People smiling together">
+                </div>
+                <div>
+                    <p>Occupational therapy is an essential health service that helps people achieve independence,
+                        meaning and satisfaction in all areas of life. Occupational therapists work in homes, nurseries,
+                        communities, schools and private practice (CJOT, 2012).</p>
+                    <p>“Occupation” means the activities children and adults do every day. Occupational therapists use
+                        these everyday activities to help people of all ages take part in the things they want and need
+                        to do.</p>
+                    <p>They look at the whole person, not just their condition: physical skills, thinking and
+                        understanding, emotions, and surroundings such as home or school. Practical support may include
+                        teaching new skills, adapting activities, recommending equipment or changing the environment.
+                    </p>
+                    <h3 style="margin-top:32px">Our main aim</h3>
+                    <p>To help people be as independent, confident and involved in daily life as possible. For children
+                        and young people, this can mean supporting their development, helping them access education, and
+                        enabling them to join fully in play and social activities.</p>
+                </div>
+            </div>
+        </section>
+        <section id="blog">
+            <div class="wrap">
+                <div class="news-head">
+                    <h2>Latest from Rising Horizons</h2><a class="btn alt" href="#">All Blogs</a>
+                </div>
+                <ul class="news">
+                    <li><a href="#"><img
+                                src="https://primary.jwwb.nl/pexels/86/8613144.jpeg?enable-io=true&crop=1.3333%3A1&"
+                                alt="">
+                            <h3>Helping your child with handwriting</h3>
+                            <p>Simple games that build grip strength and pencil control.</p><small>18 December 2026, 4
+                                min read</small>
+                        </a></li>
+                    <li><a href="#"><img
+                                src="https://primary.jwwb.nl/pexels/85/8501697.jpeg?enable-io=true&crop=1.3333%3A1&"
+                                alt="">
+                            <h3>Sensory-friendly routines at home</h3>
+                            <p>Small changes that can make mornings and bedtimes calmer.</p><small>4 December 2026, 5
+                                min read</small>
+                        </a></li>
+                    <li><a href="#"><img
+                                src="https://primary.jwwb.nl/pexels/15/15543127.jpeg?enable-io=true&crop=1.3307%3A1&"
+                                alt="">
+                            <h3>Learning through play</h3>
+                            <p>How everyday play supports coordination and confidence.</p><small>20 November 2026, 3 min
+                                read</small>
+                        </a></li>
+                </ul>
+            </div>
+        </section>
+        <img class="deco" src="https://themecrafter.com/parezy/demo1/wp-content/uploads/sites/2/2025/08/img-08-2.png"
+            alt="">
+        <section class="cta">
+            <div class="wrap">
+                <h2>Dedicated support for every child’s journey</h2>
+                <p>At Rising Horizons, we are passionate about helping children develop the skills they need for a
+                    fulfilling life. Our personalised approach ensures that each child receives the care and guidance
+                    required to overcome challenges and achieve their personal best.</p><a class="btn"
+                    href="#contact">Book a free consultation</a>
+            </div>
+        </section>
+    </main>
+    <footer id="contact">
+        <div class="wrap">
+            <div class="cols">
+                <div class="foot-brand">
+                    <h3>Rising Horizons</h3>
+                    <p>Paediatric occupational therapy for children and young people in Kent and Bexley.</p>
+                    <p><a class="btn" href="mailto:info@risinghorizonsot.co.uk">Free Consultation</a></p>
+                </div>
+                <div class="foot-links">
+                    <h3>Quick links</h3>
+                    <a href="#about">About us</a>
+                    <a href="#services">Services</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p><a href="mailto:info@risinghorizonsot.co.uk">info@risinghorizonsot.co.uk</a></p>
+                </div>
+            </div>
+            <div class="badges"><img
+                    src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/royal-college-of-occupational-therapy-rcot-logo-scaled-high.jpg?enable-io=true&crop=1.5151%3A1%2Coffset-y46&width=347"
+                    alt="Royal College of Occupational Therapists"><img
+                    src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/download-high.png?enable-io=true&width=347"
+                    alt="Professional certification"><img
+                    src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/hcpc-logo-high.jpg?enable-io=true&crop=1.0135%3A1&width=347"
+                    alt="HCPC registered"></div>
+            <div class="foot-bottom">
+                <span>© 2026 Rising Horizons</span>
+                <a href="#">Privacy policy</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
