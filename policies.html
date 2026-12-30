@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safeguarding Policy | Rising Horizons</title>
+    <style>
+        body,
+        button {
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif
+        }
+
+        .px-header {
+            --pink: #ff6b93;
+            --navy: #33345f;
+            --blue: #4858ab;
+            background: #fdf6f3;
+            color: var(--navy);
+            font: 500 14px/20px Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            position: relative;
+            z-index: 999
+        }
+
+        .px-header * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        .px-header ul {
+            list-style: none
+        }
+
+        .px-header a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .px-header svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex: none
+        }
+
+        .px-header :focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px
+        }
+
+        .px-wrap {
+            max-width: 1900px;
+            margin: auto;
+            padding: 0 32px
+        }
+
+        .px-top,
+        .px-top ul,
+        .px-top li,
+        .px-main,
+        .px-actions,
+        .px-menu {
+            display: flex;
+            align-items: center
+        }
+
+        .px-top {
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 50px;
+            border-bottom: 1px solid #eee3e0;
+            font-weight: 500;
+        }
+
+        .px-top ul {
+            gap: 40px;
+            flex-wrap: wrap
+        }
+
+        .px-top li {
+            gap: 9px
+        }
+
+        .px-top svg {
+            color: var(--pink)
+        }
+
+        .px-main {
+            min-height: 90px;
+            gap: 24px
+        }
+
+        .px-logo img {
+            display: block;
+            width: 112px;
+            height: auto
+        }
+
+        .px-nav {
+            margin-left: 40px
+        }
+
+        .px-menu {
+            gap: 28px;
+            font: 700 15px/20px Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            letter-spacing: .6px
+        }
+
+        .px-menu>li {
+            position: relative
+        }
+
+        .px-menu>li>a {
+            display: block;
+            padding: 8px 14px;
+            border-radius: 6px;
+            white-space: nowrap
+        }
+
+        .px-menu>li.active>a,
+        .px-menu>li:hover>a {
+            transition: .5s;
+            background: var(--pink);
+            color: #fff;
+            box-shadow: inset 0 -4px #ee5f87
+        }
+
+        .px-sub {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 210px;
+            max-height: 70vh;
+            overflow: auto;
+            background: #fff;
+            padding: 10px 0 !important;
+            border-radius: 6px;
+            box-shadow: 0 12px 30px #33345f22;
+            display: none;
+            font-size: 14px
+        }
+
+        .px-sub a {
+            display: block;
+            padding: 7px 22px
+        }
+
+        .px-sub a:hover {
+            color: var(--pink)
+        }
+
+        .px-menu li:hover>.px-sub,
+        .px-menu li:focus-within>.px-sub {
+            display: block
+        }
+
+        .px-actions {
+            margin-left: auto;
+            gap: 22px
+        }
+
+        .px-search {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ffe0e7;
+            color: var(--pink) !important
+        }
+
+        .px-cart {
+            position: relative;
+            display: block
+        }
+
+        .px-cart b {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--pink);
+            color: #fff;
+            font-size: 11px;
+            line-height: 18px;
+            text-align: center
+        }
+
+        .px-btn {
+            background: var(--blue);
+            color: #fff !important;
+            font: 700 15px/20px Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            letter-spacing: .5px;
+            padding: 8px 20px;
+            border-radius: 6px;
+            white-space: nowrap
+        }
+
+        .px-toggle {
+            display: none;
+            background: var(--pink);
+            color: #fff;
+            border: 0;
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        @media(min-width:1201px) {
+            .px-main {
+                display: grid;
+                grid-template-columns: auto auto 1fr
+            }
+
+            .px-nav {
+                grid-column: 2;
+                margin: 0;
+                justify-self: start
+            }
+
+            .px-logo {
+                justify-self: start
+            }
+
+            .px-actions {
+                grid-column: 3;
+                justify-self: end;
+                margin: 0
+            }
+        }
+
+        @media(max-width:1500px) {
+            .px-menu {
+                gap: 8px;
+                font-size: 14px
+            }
+
+            .px-menu>li>a {
+                padding-left: 10px;
+                padding-right: 10px
+            }
+
+            .px-actions {
+                gap: 22px
+            }
+
+            .px-btn {
+                padding-left: 14px;
+                padding-right: 14px;
+                font-size: 14px
+            }
+        }
+
+        @media(max-width:1200px) {
+            .px-wrap {
+                padding: 0 18px
+            }
+
+            .px-main {
+                flex-wrap: wrap;
+                min-height: 64px
+            }
+
+            .px-toggle {
+                display: block
+            }
+
+            .px-nav {
+                display: none;
+                order: 3;
+                width: 100%;
+                margin: 0 0 16px
+            }
+
+            .px-nav.open {
+                display: block
+            }
+
+            .px-menu {
+                display: block
+            }
+
+            .px-sub {
+                position: static;
+                display: block;
+                box-shadow: none;
+                max-height: none
+            }
+        }
+
+        @media(max-width:640px) {
+            .px-top {
+                display: none
+            }
+
+            .px-btn {
+                display: none
+            }
+
+            .px-logo img {
+                width: 96px
+            }
+
+            .px-actions {
+                gap: 20px
+            }
+        }
+
+        /* Sticky header: top bar scrolls out of view, then background turns white */
+        .px-header {
+            position: sticky;
+            top: 0;
+            transition: background-color .25s, box-shadow .25s
+        }
+
+        .px-header.scrolled {
+            background: #fff;
+            box-shadow: 0 4px 18px #33345f1a
+        }
+
+        @media(max-width:1200px) {
+            .px-nav.open {
+                max-height: 70vh;
+                overflow: auto
+            }
+        }
+
+        /* Cursor dot */
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            margin: -6px 0 0 -6px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .35);
+            pointer-events: none;
+            z-index: 10000;
+            opacity: 0
+        }
+
+        /* Bigger, wider buttons */
+        .px-menu>li>a {
+            padding: 12px 24px;
+            font-size: 16px
+        }
+
+        .px-header .px-btn {
+            padding: 13px 34px;
+            font-size: 17px;
+            transition: background-color .2s
+        }
+
+        .px-header .px-btn:hover {
+            background: #ff8a00
+        }
+
+        @media(max-width:1500px) {
+            .px-menu>li>a {
+                padding: 11px 16px;
+                font-size: 15px
+            }
+
+            .px-header .px-btn {
+                padding: 12px 24px;
+                font-size: 15px
+            }
+        }
+
+        @media(min-width:1201px) and (max-width:1350px) {
+            .px-menu {
+                gap: 4px
+            }
+
+            .px-menu>li>a {
+                padding: 11px 11px;
+                font-size: 14px
+            }
+        }
+
+        @media(max-width:1200px) {
+            .px-menu>li>a {
+                padding: 10px 16px
+            }
+        }
+
+        /* Button hover colour */
+        .px-header .px-btn:hover {
+            background: #FFC067;
+            color: #33345f !important
+        }
+
+        /* Hero: sunrise over the horizon */
+        :root {
+            --pink: #b84a00;
+            --blue: #1f2a5c
+        }
+
+        .hero {
+            display: flow-root;
+            position: relative;
+            z-index: 2;
+            overflow-x: clip;
+            padding: 40px 18px 0;
+            text-align: center;
+            background: linear-gradient(#d9f0fc, #fff3d1);
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            margin-top: -30px
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 2
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(34px, 4vw, 64px);
+            font-weight: 800;
+            line-height: 1.08
+        }
+
+        .hero p {
+            margin: 14px auto 22px;
+            max-width: 85%;
+            font-size: 19px;
+            line-height: 1.6
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px
+        }
+
+        .hero-actions a {
+            padding: 13px 28px;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #1f2a5c;
+            text-decoration: none
+        }
+
+        .hero-actions a:first-child {
+            background: #ff9a1f
+        }
+
+        .hero-sunrise {
+            position: relative;
+            z-index: 1;
+            width: min(460px, 78vw);
+            aspect-ratio: 1;
+            margin: 64px auto -120px
+        }
+
+        .hero-rays {
+            position: absolute;
+            inset: -44px;
+            border-radius: 50%;
+            background: repeating-conic-gradient(#ffb51c 0 6deg, transparent 6deg 18deg);
+            -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 86.5%);
+            mask: radial-gradient(closest-side, transparent 86%, #000 86.5%);
+            animation: turn 60s linear infinite
+        }
+
+        .hero-photo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            box-sizing: border-box;
+            /* border: 10px solid #ffc21c */
+        }
+
+        .hero-hills {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 220px
+        }
+
+        @keyframes turn {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .hero-rays {
+                animation: none
+            }
+        }
+
+        .hero-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 85px;
+            max-width: 1150px;
+            margin: 0 auto;
+            margin-top: -75px;
+        }
+
+        .hero-row .hero-sunrise {
+            justify-self: center;
+            margin-bottom: -120px
+        }
+
+        .hero-services {
+            position: relative;
+            z-index: 2;
+            align-self: center;
+            margin-top: 40px;
+            padding: 12px 30px;
+            background: #fff;
+            border-radius: 24px;
+            text-align: left
+        }
+
+        .hero-services a {
+            display: block;
+            padding: 20px 0;
+            color: #1f2a5c;
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .hero-services a+a {
+            border-top: 3px dashed #ffc21c
+        }
+
+        .hero-services a:hover {
+            text-decoration: underline
+        }
+
+        @media(max-width:900px) {
+            .hero-row {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+
+            .hero-services {
+                order: -1;
+                margin-top: 28px
+            }
+        }
+
+        /* Header matched to the hero */
+        .px-header {
+            background: #d9f0fc
+        }
+
+        .px-header.scrolled {
+            background: #fff
+        }
+
+        .px-header .px-top {
+            border-bottom: 2px dashed #ffc21c
+        }
+
+        .px-header .px-top,
+        .px-header .px-top a,
+        .px-header .px-menu>li>a {
+            color: #1f2a5c
+        }
+
+        .px-header .px-top svg {
+            color: #b84a00
+        }
+
+        .px-header .px-menu>li>a {
+            border-radius: 40px;
+            box-shadow: none
+        }
+
+        .px-header .px-menu>li.active>a,
+        .px-header .px-menu>li:hover>a {
+            background: #fff;
+            color: #1f2a5c;
+            box-shadow: inset 0 0 0 2px #1f2a5c
+        }
+
+        .px-header .px-btn,
+        .px-header .px-btn:hover {
+            background: #ff9a1f;
+            color: #1f2a5c !important;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            box-shadow: none
+        }
+
+        .px-header .px-btn:hover {
+            background: #ffc21c
+        }
+
+        .px-header .px-toggle {
+            background: #1f2a5c;
+            border-radius: 50%
+        }
+
+        .px-header .px-sub a:hover {
+            background: #fff3d1;
+            color: #1f2a5c
+        }
+
+        /* What we do */
+        .what {
+            padding: 180px 34px 90px;
+            background: #fffdf8;
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif
+        }
+
+        .what-in {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto
+        }
+
+        .what-tag {
+            display: inline-block;
+            font-weight: 700
+        }
+
+        .what h2 {
+            margin: 14px 0;
+            font-size: clamp(30px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .what p {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.7
+        }
+
+        .what-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 26px 0 16px;
+            padding: 0;
+            list-style: none;
+            text-align: center
+        }
+
+        .what-cards li {
+            padding: 18px 8px;
+            border-radius: 20px;
+            background: var(--tint);
+            font-size: 14px;
+            line-height: 1.4
+        }
+
+        .what-cards svg {
+            width: 40px;
+            height: 40px;
+            fill: none;
+            stroke: #1f2a5c;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .what-cards b {
+            display: block;
+            font-size: 19px
+        }
+
+        .what-help {
+            margin-bottom: 24px;
+            padding: 18px 22px;
+            border: 3px dashed #ffc21c;
+            border-radius: 20px
+        }
+
+        .what h3 {
+            margin: 0 0 6px;
+            font-size: 20px
+        }
+
+        .what a {
+            display: inline-block;
+            padding: 13px 34px;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .what-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 50%
+        }
+
+        @media(max-width:900px) {
+            .what {
+                padding: 120px 18px 60px
+            }
+
+            .what-in {
+                grid-template-columns: 1fr;
+                gap: 36px
+            }
+
+            .what-cards {
+                grid-template-columns: 1fr
+            }
+
+            .what-img {
+                border-radius: 0;
+            }
+        }
+
+        /* Third section: flat top, wavy bottom */
+        .wave-content {
+            min-height: 480px;
+            padding: 45px 24px 40px;
+            background: #eaf6fd;
+            color: #1f2a5c
+        }
+
+        .wave-edge {
+            display: block;
+            width: 100%;
+            height: clamp(40px, 9vw, 130px);
+            margin-top: -1px;
+            fill: #eaf6fd
+        }
+
+        /* Our services */
+        .srv {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif
+        }
+
+        .srv h2 {
+            margin: 8px 0 36px;
+            font-size: clamp(30px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .srv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .srv h3 {
+            margin: 18px 0 8px;
+            font-size: 21px;
+            line-height: 1.3
+        }
+
+        .srv p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6
+        }
+
+        .srv-card {
+            position: relative;
+            display: block;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 28px;
+            color: #1f2a5c;
+            text-decoration: none
+        }
+
+        .srv-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .srv-over {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 154, 31, .9);
+            text-align: left;
+            opacity: 0;
+            transition: opacity .35s
+        }
+
+        .srv-over::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 3px dotted #fff;
+            border-radius: 22px
+        }
+
+        .srv-more {
+            position: absolute;
+            top: 36px;
+            right: 36px;
+            padding: 6px 18px;
+            border-radius: 40px;
+            background: #eaf6fd;
+            font-weight: 700
+        }
+
+        .srv-name {
+            position: absolute;
+            left: 36px;
+            right: 36px;
+            bottom: 36px;
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.25
+        }
+
+        .srv-card:hover .srv-over,
+        .srv-card:focus-visible .srv-over {
+            opacity: 1
+        }
+
+        .srv-all {
+            display: inline-block;
+            margin-top: 36px;
+            padding: 13px 34px;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        @media(hover:none) {
+            .srv-over {
+                opacity: 1;
+                background: none
+            }
+
+            .srv-over::before,
+            .srv-name {
+                display: none
+            }
+
+            .srv-more {
+                top: auto;
+                bottom: 16px;
+                right: 16px
+            }
+        }
+
+        @media(max-width:900px) {
+            .srv-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: 0 auto
+            }
+        }
+
+        /* Hero entrance animation */
+        @media(prefers-reduced-motion:no-preference) {
+            .hero {
+                overflow-x: clip
+            }
+
+            .hero-copy h1 {
+                animation: hero-left .9s ease-out both
+            }
+
+            .hero-copy p {
+                animation: hero-right .9s .2s ease-out both
+            }
+
+            .hero-actions {
+                animation: hero-up .8s .5s ease-out both
+            }
+        }
+
+        @keyframes hero-left {
+            from {
+                opacity: 0;
+                transform: translateX(-80px)
+            }
+        }
+
+        @keyframes hero-right {
+            from {
+                opacity: 0;
+                transform: translateX(80px)
+            }
+        }
+
+        @keyframes hero-up {
+            from {
+                opacity: 0;
+                transform: translateY(50px)
+            }
+        }
+
+        /* How we can help */
+        .help {
+            max-width: 1200px;
+            margin: 80px auto 0;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif
+        }
+
+        .help-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center
+        }
+
+        .help h2 {
+            margin: 6px 0 12px;
+            font-size: clamp(26px, 2.6vw, 34px);
+            line-height: 1.2
+        }
+
+        .help p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.6
+        }
+
+        .help-steps {
+            margin: 16px 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: step
+        }
+
+        .help-steps li {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            counter-increment: step
+        }
+
+        .help-steps li::before {
+            content: counter(step);
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ffc21c;
+            font-weight: 800;
+            line-height: 30px;
+            text-align: center
+        }
+
+        /* .help .srv-all {
+            margin-top: 4px;
+            padding: 9px 26px;
+            font-size: 14px
+        } */
+
+        .help-diag {
+            text-align: center
+        }
+
+        .help-diag p {
+            margin-bottom: 12px;
+            font-weight: 700
+        }
+
+        .help-list {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .help-list li {
+            grid-column: span 2;
+            padding: 16px 1px;
+            border-left: 1px solid rgba(31, 42, 92, .15);
+            border-top: 1px solid rgba(31, 42, 92, .15);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3
+        }
+
+        .help-list li:nth-child(-n+3) {
+            border-top: 0
+        }
+
+        .help-list li:nth-child(3n+1) {
+            border-left: 0
+        }
+
+        .help-list li:nth-child(7) {
+            grid-column: 2 / span 2;
+            border-left: 0
+        }
+
+        .help-list img {
+            display: block;
+            /* width: 64px; */
+            height: 64px;
+            margin: 0 auto 8px;
+            /* border-radius: 50%; */
+            object-fit: cover
+        }
+
+        .help-list small {
+            display: block;
+            font-size: 12px;
+            font-weight: 500
+        }
+
+        @media(max-width:900px) {
+            .help {
+                margin-top: 56px
+            }
+
+            .help-top {
+                grid-template-columns: 1fr;
+                gap: 32px
+            }
+        }
+
+        @media(max-width:520px) {
+            .help-list {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .help-list li:nth-child(n) {
+                grid-column: auto;
+                border: 0
+            }
+        }
+
+        /* Diagnosis grid: two per row */
+        .help-list {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .help-list li:nth-child(n) {
+            grid-column: auto;
+            border: 0;
+            border-top: 1px solid rgba(31, 42, 92, .15);
+            border-left: 1px solid rgba(31, 42, 92, .15)
+        }
+
+        .help-list li:nth-child(-n+2) {
+            border-top: 0
+        }
+
+        .help-list li:nth-child(odd) {
+            border-left: 0
+        }
+
+        .help-top>div:first-child p,
+        .help-top>div:first-child li {
+            font-size: 17px
+        }
+
+        /* Mobile */
+        @media(max-width:900px) {
+            .hero-rays {
+                display: none
+            }
+
+            .hero-row {
+                margin-top: 0
+            }
+
+            .what {
+                padding-top: 56px
+            }
+
+            .help-list img {
+                width: 72px;
+                height: 72px;
+                border-radius: 50%;
+                object-fit: cover
+            }
+        }
+
+        @media(max-width:520px) {
+            .hero p {
+                font-size: 16px;
+                max-width: 95%;
+            }
+
+            .what p,
+            .help-top>div:first-child p,
+            .help-top>div:first-child li {
+                font-size: 16px;
+                line-height: 1.6
+            }
+
+            .help-list li {
+                overflow-wrap: anywhere
+            }
+
+            .help-steps li {
+                gap: 10px
+            }
+        }
+
+        /* Mobile hero: sun first, content ends with the background */
+        @media(max-width:900px) {
+            .hero {
+                padding-bottom: 32px;
+                background: linear-gradient(rgba(217, 240, 252, .85), rgba(255, 243, 209, .75)), url("https://primary.jwwb.nl/pexels/69/6951795.jpeg?enable-io=true&crop=1.3333%3A1%2Coffset-y60&width=900") center / cover no-repeat
+            }
+
+            .hero-row .hero-sunrise {
+                display: none
+            }
+
+            .hero-row .hero-services {
+                order: 0;
+                margin-top: 24px
+            }
+
+            .hero-copy {
+                margin-top: 0px;
+            }
+        }
+
+        ul.hero-services {
+            list-style: none
+        }
+
+        .hero-services li {
+            padding: 18px 0;
+            font-size: 22px;
+            font-weight: 700
+        }
+
+        .hero-services li::before {
+            content: "\2713";
+            color: #b84a00;
+            margin-right: 12px
+        }
+
+        .hero-services li+li {
+            border-top: 3px dashed #ffc21c
+        }
+
+        ul.hero-services {
+            padding: 6px 22px;
+            box-shadow: 0 14px 34px rgba(31, 42, 92, .16)
+        }
+
+        .hero-services li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 0
+        }
+
+        .hero-services li::before {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            margin: 0;
+            border-radius: 50%;
+            background: #ffc21c;
+            color: #1f2a5c;
+            display: grid;
+            place-items: center
+        }
+
+        .hero-services b {
+            display: block;
+            font-size: 20px;
+            line-height: 1.25
+        }
+
+        .hero-services span {
+            display: block;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.4
+        }
+
+        .hero-services li+li {
+            border-top: 1px solid rgba(31, 42, 92, .14)
+        }
+
+        .wave-content {
+            background: #eaf6fd url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271400%27%20height%3D%271400%27%20fill%3D%27none%27%20stroke%3D%27%231f2a5c%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27translate%2862%2062%29%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2732%27%20r%3D%2722%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2740%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M22%2027h.1M38%2027h.1%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28744%20170%29%27%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%2728%27/%3E%3Cpath%20d%3D%27M4%2014q24%2014%2048%200M4%2042q24-14%2048%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%281178%20527%29%20rotate%2812%29%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%276%27/%3E%3Cpath%20d%3D%27M14%2036l10-24%2010%2024M18%2028h12%27/%3E%3C/g%3E%3Cpath%20transform%3D%27translate%28403%20512%29%27%20d%3D%27M30%200l9%2019%2021%203-15%2014%204%2021-19-10-19%2010%204-21L0%2022l21-3z%27/%3E%3Cpath%20transform%3D%27translate%2893%20899%29%27%20d%3D%27M28%200l28%2034-28%2042L0%2034zM28%200v76M0%2034h56M28%2076q-18%2016%200%2030t-4%2028%27/%3E%3Cg%20transform%3D%27translate%28806%20852%29%20rotate%2830%29%27%3E%3Cpath%20d%3D%27M16%200q22%2022%2014%2056H2Q-6%2022%2016%200zM2%2040l-12%2024%2014-6M30%2040l12%2024-14-6%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2728%27%20r%3D%277%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28527%201224%29%20rotate%28-35%29%27%3E%3Cpath%20d%3D%27M0%200h70l18%209-18%209H0zM70%200v18M12%200v18%27/%3E%3C/g%3E%3C/svg%3E") repeat
+        }
+
+        .what.what-ot {
+            padding-top: 40px;
+            background: #fff
+        }
+
+        .what-ot .what-help {
+            margin-top: 24px
+        }
+
+        @media(max-width:900px) {
+            .what.what-ot {
+                padding-top: 56px
+            }
+
+            .what-ot .what-img {
+                order: 1
+            }
+        }
+
+        .wave-edge.wave-top {
+            transform: scaleY(-1);
+            margin: 0 0 -1px;
+            background: #fffdf8
+        }
+
+        .cta {
+            padding: 72px 18px;
+            text-align: center;
+            background: linear-gradient(#d9f0fc, #fff3d1);
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif
+        }
+
+        .cta h2 {
+            margin: 0 0 14px;
+            font-size: clamp(28px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .cta p {
+            max-width: 640px;
+            margin: 0 auto 26px;
+            font-size: 18px;
+            line-height: 1.7
+        }
+
+        .cta a {
+            display: inline-block;
+            padding: 13px 34px;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        section.cta {
+            position: relative;
+            padding: 45px 34px
+        }
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 3px dashed #616887;
+            border-radius: 28px;
+            pointer-events: none
+        }
+
+        .cta::after {
+            content: "\2702\FE0E";
+            position: absolute;
+            top: 3px;
+            left: 56px;
+            padding: 0 8px;
+            background: #d9f0fc;
+            font-size: 30px;
+            line-height: 32px
+        }
+
+        section.cta,
+        section.cta::after {
+            background: #eaf6fd
+        }
+
+        .pre-cta {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto
+        }
+
+        .blog {
+            background: #fff;
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            text-align: center
+        }
+
+        .blog-wave {
+            display: block;
+            width: 100%;
+            height: clamp(30px, 6vw, 80px);
+            fill: #f6f6f7
+        }
+
+        .blog-wave.down {
+            transform: scaleY(-1)
+        }
+
+        .blog-in {
+            background: #f6f6f7;
+            padding: 30px 18px;
+            margin: -1px 0
+        }
+
+        .blog h2 {
+            margin: 10px 0 28px;
+            font-size: clamp(30px, 3.2vw, 44px)
+        }
+
+        .blog ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+            text-align: left
+        }
+
+        .blog li a {
+            display: block;
+            height: 100%;
+            box-sizing: border-box;
+            padding: 14px 14px 22px;
+            background: #fff;
+            border-radius: 22px;
+            color: inherit;
+            text-decoration: none
+        }
+
+        .blog-pic {
+            display: block;
+            aspect-ratio: 16 / 10;
+            border-radius: 14px;
+            background: #e9eaee
+        }
+
+        .blog h3 {
+            margin: 14px 0 4px
+        }
+
+        .blog li p {
+            margin: 0 0 10px
+        }
+
+        .blog-meta {
+            display: block;
+            margin-top: 14px;
+            font-size: 14px;
+            opacity: .75
+        }
+
+        .blog h3 {
+            margin-top: 4px
+        }
+
+        .blog-all {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 34px;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        img.blog-pic {
+            width: 100%;
+            object-fit: cover
+        }
+
+        .blog-in {
+            background: #f6f6f7 url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%271400%27%20height%3D%271400%27%20fill%3D%27none%27%20stroke%3D%27%231f2a5c%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cg%20transform%3D%27translate%2862%2062%29%27%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2732%27%20r%3D%2722%27/%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2749%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Ccircle%20cx%3D%2730%27%20cy%3D%2740%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M22%2027h.1M38%2027h.1%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28744%20170%29%27%3E%3Ccircle%20cx%3D%2728%27%20cy%3D%2728%27%20r%3D%2728%27/%3E%3Cpath%20d%3D%27M4%2014q24%2014%2048%200M4%2042q24-14%2048%200%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%281178%20527%29%20rotate%2812%29%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%276%27/%3E%3Cpath%20d%3D%27M14%2036l10-24%2010%2024M18%2028h12%27/%3E%3C/g%3E%3Cpath%20transform%3D%27translate%28403%20512%29%27%20d%3D%27M30%200l9%2019%2021%203-15%2014%204%2021-19-10-19%2010%204-21L0%2022l21-3z%27/%3E%3Cpath%20transform%3D%27translate%2893%20899%29%27%20d%3D%27M28%200l28%2034-28%2042L0%2034zM28%200v76M0%2034h56M28%2076q-18%2016%200%2030t-4%2028%27/%3E%3Cg%20transform%3D%27translate%28806%20852%29%20rotate%2830%29%27%3E%3Cpath%20d%3D%27M16%200q22%2022%2014%2056H2Q-6%2022%2016%200zM2%2040l-12%2024%2014-6M30%2040l12%2024-14-6%27/%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2728%27%20r%3D%277%27/%3E%3C/g%3E%3Cg%20transform%3D%27translate%28527%201224%29%20rotate%28-35%29%27%3E%3Cpath%20d%3D%27M0%200h70l18%209-18%209H0zM70%200v18M12%200v18%27/%3E%3C/g%3E%3C/svg%3E") repeat
+        }
+
+        .ft {
+            background: #fff;
+            color: #fff;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif
+        }
+
+        .ft-wave {
+            display: block;
+            width: 100%;
+            height: clamp(30px, 6vw, 80px);
+            fill: #1f2a5c;
+            margin-bottom: -1px
+        }
+
+        .ft-in {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            padding: 30px max(18px, calc(50% - 575px));
+            background: #1f2a5c
+        }
+
+        .ft h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+            color: #ffc21c
+        }
+
+        .ft ul {
+            margin: 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .ft p {
+            margin: 0 0 16px;
+            line-height: 1.7;
+            overflow-wrap: anywhere
+        }
+
+        .ft li {
+            margin-bottom: 8px
+        }
+
+        .ft a {
+            color: #fff;
+            text-decoration: none
+        }
+
+        .ft a:hover {
+            text-decoration: underline
+        }
+
+        .ft a.ft-btn {
+            display: inline-block;
+            padding: 11px 26px;
+            border-radius: 40px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            font-weight: 700
+        }
+
+        .ft p.ft-base {
+            margin: 0;
+            padding: 18px;
+            text-align: center;
+            font-size: 14px;
+            background: #1f2a5c;
+            border-top: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        .ft-in {
+            padding-left: max(32px, calc(50% - 918px));
+            padding-right: max(32px, calc(50% - 918px))
+        }
+
+        .ft-logo {
+            display: block;
+            width: 140px;
+            margin-bottom: 14px;
+            padding: 8px;
+            background: #fff;
+            border-radius: 14px
+        }
+
+        .ft-certs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            padding: 4px 32px 28px;
+            background: #1f2a5c
+        }
+
+        .ft-certs img {
+            height: 120px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            padding: 8px 12px;
+            box-sizing: border-box;
+            background: #fff;
+            border-radius: 12px
+        }
+
+        @media(max-width:1200px) {
+            .ft-in {
+                padding-left: 18px;
+                padding-right: 18px
+            }
+        }
+
+        /* Mobile header: one row, then a clean menu panel */
+        @media(max-width:900px) {
+
+            .px-header,
+            .px-header.scrolled {
+                background: #fff;
+                box-shadow: 0 2px 12px #1f2a5c1a
+            }
+
+            .px-header .px-top {
+                display: none
+            }
+
+            .px-header .px-main {
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 10px;
+                min-height: 68px
+            }
+
+            .px-header .px-logo img {
+                width: 88px
+            }
+
+            .px-header .px-actions {
+                margin-left: auto;
+                gap: 10px
+            }
+
+            .px-header .px-btn {
+                display: inline-block;
+                padding: 9px 14px;
+                font-size: 14px;
+                white-space: nowrap
+            }
+
+            .px-header .px-toggle {
+                width: 42px;
+                height: 42px;
+                flex: none
+            }
+
+            .px-header .px-nav {
+                margin: 0;
+                padding-bottom: 12px
+            }
+
+            .px-header .px-menu>li {
+                border-top: 1px solid #1f2a5c1a
+            }
+
+            .px-header .px-menu>li>a {
+                display: block;
+                padding: 14px 4px;
+                font-size: 17px;
+                background: none;
+                color: #1f2a5c
+            }
+
+            .px-header .px-menu>li.active>a {
+                color: #b84a00
+            }
+
+            .hero {
+                margin-top: 0
+            }
+        }
+
+        @media(max-width:900px) {
+
+            .px-header .px-menu>li>a,
+            .px-header .px-menu>li.active>a {
+                border: 0;
+                border-radius: 0;
+                box-shadow: none
+            }
+        }
+
+        /* Menu opens over the page */
+        @media(max-width:1200px) {
+            .px-header .px-nav.open {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0 18px 12px;
+                background: #fff;
+                box-shadow: 0 14px 24px #1f2a5c2e;
+                max-height: 75vh;
+                overflow: auto;
+                z-index: 1000
+            }
+        }
+
+        /* Contact page */
+        .ct-crumb {
+            max-width: 1150px;
+            margin: 0 auto 24px
+        }
+
+        .ct-crumb ol {
+            display: flex;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-weight: 700
+        }
+
+        .ct-crumb li+li::before {
+            content: "/";
+            content: "/" / "";
+            margin-right: 10px
+        }
+
+        .ct {
+            background: linear-gradient(#d9f0fc, #fff3d1);
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            padding: 40px 18px 90px
+        }
+
+        .ct * {
+            box-sizing: border-box
+        }
+
+        .ct-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 40px
+        }
+
+        .ct h1 {
+            margin: 0;
+            font-size: clamp(34px, 4vw, 64px);
+            font-weight: 800;
+            line-height: 1.08
+        }
+
+        .ct-head p {
+            font-size: 19px;
+            line-height: 1.6
+        }
+
+        .ct-in {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 32px;
+            max-width: 1150px;
+            margin: auto;
+            align-items: start
+        }
+
+        .ct-info,
+        .ct-form {
+            background: #fff;
+            border-radius: 24px;
+            padding: 28px 30px
+        }
+
+        .ct-info h2 {
+            margin: 0;
+            font-size: 22px
+        }
+
+        .ct-info p {
+            margin: 4px 0 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere
+        }
+
+        .ct-info div+div {
+            border-top: 3px dashed #ffc21c;
+            margin-top: 20px;
+            padding-top: 20px
+        }
+
+        .ct a {
+            color: #1f2a5c;
+            text-decoration: none;
+            font-weight: 500
+        }
+
+        .ct-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+
+        .ct-form label {
+            display: grid;
+            gap: 6px;
+            font-weight: 700
+        }
+
+        .ct-form .full {
+            grid-column: 1/-1
+        }
+
+        .ct-form input,
+        .ct-form select,
+        .ct-form textarea {
+            width: 100%;
+            font: 500 16px Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            color: #1f2a5c;
+            padding: 12px 14px;
+            border: 2px solid #b9c4dd;
+            border-radius: 12px;
+            background: #fffdf8
+        }
+
+        .ct-form textarea {
+            min-height: 140px;
+            resize: vertical
+        }
+
+        .ct-form :focus-visible {
+            outline: 3px solid #1f2a5c;
+            outline-offset: 2px
+        }
+
+        .ct-form button {
+            justify-self: start;
+            font: 700 17px Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            padding: 13px 34px;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            cursor: pointer
+        }
+
+        .ct-form button:hover {
+            background: #ffc21c
+        }
+
+        .ct-form p {
+            margin: 0;
+            font-size: 15px
+        }
+
+        @media(max-width:800px) {
+
+            .ct-in,
+            .ct-form {
+                grid-template-columns: 1fr
+            }
+
+            .ct-form {
+                padding: 22px 18px
+            }
+
+            .ct-intro p {
+                /* max-width: 90%; */
+            }
+        }
+
+        /* Breadcrumb banner */
+        .ct-banner {
+            background: linear-gradient(#d9f0fc, #fff3d1);
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            text-align: center;
+            padding: 64px 18px 72px
+        }
+
+        .ct-banner .ct-crumb {
+            margin: 18px auto 0
+        }
+
+        .ct-banner .ct-crumb ol {
+            justify-content: center
+        }
+
+        .ct {
+            background: #fffdf8;
+            padding-top: 48px
+        }
+
+        .ct-intro {
+            max-width: 70vw;
+            margin: 0 auto 32px;
+            text-align: center;
+            font-size: 19px;
+            line-height: 1.6
+        }
+
+        .ct-info,
+        .ct-form {
+            border: 3px dashed #ffc21c
+        }
+
+        .ct-banner h1 {
+            margin: 0;
+            font-size: clamp(45px, 4vw, 64px);
+            font-weight: 800;
+            line-height: 1.08
+        }
+
+        .ct-banner a {
+            color: #1f2a5c
+        }
+
+        .ct-intro h2 {
+            margin: 0 0 10px;
+            font-size: clamp(35px, 3.2vw, 40px);
+            line-height: 1.15
+        }
+
+        .ct-intro p {
+            margin: 0
+        }
+
+        .ct-form h2 {
+            margin: 0;
+            font-size: 30px
+        }
+
+        .ct-in {
+            grid-template-columns: minmax(0, 1fr);
+            /* max-width: 680px; */
+            gap: 24px
+        }
+
+        .ct-info {
+            text-align: center
+        }
+
+        .ct-note {
+            margin: 0;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.6;
+            font-weight: 600
+        }
+
+        /* Wider content on phones */
+        @media(max-width:600px) {
+            .ct {
+                padding-left: 8px;
+                padding-right: 8px
+            }
+
+            .ct-intro {
+                font-size: 17px
+            }
+
+            .ct-form {
+                padding: 20px 14px
+            }
+
+            .ct-info {
+                padding-left: 14px;
+                padding-right: 14px
+            }
+        }
+
+        /* About page */
+        .ab {
+            background: #fffdf8;
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            padding: 64px 18px 90px;
+            font-size: 18px;
+            line-height: 1.7
+        }
+
+        .ab-row {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 56px;
+            align-items: start;
+            max-width: 1200px;
+            margin: 0 auto 72px;
+            align-items: center
+        }
+
+        .ab-row.flip {
+            grid-template-columns: 1.25fr 1fr;
+            margin-bottom: 0
+        }
+
+        .ab h2 {
+            margin: 0 0 14px;
+            font-size: clamp(28px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .ab p {
+            margin: 0 0 16px
+        }
+
+        .ab img {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            height: auto;
+            border-radius: 28px;
+            /* border: 8px solid #ffc21c; */
+            background: #eaf6fd
+        }
+
+        .ab-aim {
+            box-sizing: border-box;
+            padding: 18px 22px;
+            border: 3px dashed #ffc21c;
+            border-radius: 20px;
+            font-weight: 700
+        }
+
+        .ab .ab-aim p {
+            margin: 0
+        }
+
+        @media(max-width:900px) {
+
+            .ab-row,
+            .ab-row.flip {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                margin-bottom: 48px
+            }
+
+            .ab-row.flip img {
+                order: -1
+            }
+        }
+
+        @media(max-width:600px) {
+            .ab {
+                padding: 40px 14px 60px;
+                font-size: 17px
+            }
+        }
+
+        /* Four sections with a wavy blue band in the middle */
+        .ab {
+            padding-left: 0;
+            padding-right: 0
+        }
+
+        .ab-row {
+            box-sizing: border-box;
+            padding: 0 18px;
+            margin-bottom: 48px
+        }
+
+        .ab-wave .wave-edge {
+            background: #fffdf8
+        }
+
+        .ab-wave .wave-content {
+            min-height: 0
+        }
+
+        .ab-wave+.ab-row {
+            margin-top: 48px;
+            margin-bottom: 0
+        }
+
+        .ab-mid {
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center
+        }
+
+        .ab-mid+.ab-mid {
+            margin-top: 56px
+        }
+
+        .ab-mid .ab-aim {
+            background: #fff
+        }
+
+        @media(max-width:600px) {
+            .ab-row {
+                padding: 0 14px
+            }
+
+            .ab-wave .wave-content {
+                padding-left: 14px;
+                padding-right: 14px
+            }
+        }
+
+        .sv-intro {
+            background: #fffdf8;
+            color: #1f2a5c;
+            font-family: Aptos, 'Segoe UI', Calibri, Arial, sans-serif;
+            text-align: center;
+            padding: 64px 18px
+        }
+
+        .sv-intro h2 {
+            max-width: 800px;
+            margin: 0 auto 14px;
+            font-size: clamp(28px, 3.2vw, 44px);
+            line-height: 1.15
+        }
+
+        .sv-intro p {
+            max-width: 920px;
+            margin: 0 auto;
+            font-size: 19px;
+            line-height: 1.6
+        }
+
+        .sv-wave .wave-edge {
+            background: #fffdf8
+        }
+
+        .sv-wave .srv>p {
+            /* max-width: 860px; */
+            margin: 0 auto 40px;
+            font-size: 18px;
+            line-height: 1.7
+        }
+
+        /* Service cards: same style as the home page */
+        .srv-grid>li {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            box-sizing: border-box;
+            padding: 18px;
+            background: #fff;
+            border: 3px solid #1f2a5c;
+            border-radius: 32px;
+            box-shadow: 0 8px 0 #1f2a5c;
+            text-align: left
+        }
+
+        .srv-grid>li img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 20px
+        }
+
+        .srv-grid p {
+            margin: 0 0 16px
+        }
+
+        .card-btn {
+            margin-top: auto;
+            padding: 9px 24px;
+            background: #ff9a1f;
+            color: #1f2a5c;
+            border: 2px solid #1f2a5c;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .card-btn:hover {
+            background: #ffc21c
+        }
+    </style>
+    <style>
+        .pol {
+            max-width: 860px;
+            margin: auto;
+            padding: 56px 20px 72px;
+            color: #1f2a5c;
+            line-height: 1.7;
+            font-size: 17px;
+            align-items: start
+        }
+
+        .pol nav {
+            background: #eaf6fd;
+            border-radius: 20px;
+            padding: 20px;
+            font-size: 15px
+        }
+
+        .pol nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0
+        }
+
+        .pol a {
+            color: #1f2a5c
+        }
+
+        .pol h2 {
+            font-size: 24px;
+            line-height: 1.3;
+            margin: 36px 0 10px;
+            scroll-margin-top: 110px
+        }
+
+        .pol .meta {
+            background: #fff3d1;
+            border-radius: 20px;
+            padding: 18px 22px
+        }
+
+        .pol .urgent {
+            border: 3px solid #c62828;
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-weight: 700
+        }
+
+        @media(max-width:900px) {
+            .pol {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body style="margin:0">
+
+    <header class="px-header">
+        <div class="px-wrap">
+            <div class="px-top">
+                <ul>
+                    <li><svg viewBox="0 0 24 24">
+                            <path
+                                d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
+                        </svg>Envanto HQ Australia</li>
+                </ul>
+                <ul>
+                    <li><svg viewBox="0 0 24 24">
+                            <path
+                                d="M6.6 10.8a15 15 0 0 0 6.600 6.600l2.200-2.200 6.100 1.200v4.100c0 .8-.7 1.500-1.500 1.500C10.600 22 2 13.400 2 4c0-.8.700-1.500 1.500-1.500h4.100l1.200 6.100z" />
+                        </svg><a href="tel:+12345678">+12(34) 5678</a></li>
+                    <li><svg viewBox="0 0 24 24">
+                            <path d="M2 5h20v2l-10 6L2 7zm0 4.500 10 6 10-6V19H2z" />
+                        </svg><a href="mailto:info@risinghorizonsot.co.uk">info@risinghorizonsot.co.uk</a></li>
+                </ul>
+            </div>
+
+            <div class="px-main">
+                <a class="px-logo" href="index.html"><img
+                        src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/chatgpt-image-apr-22-2026-09_36_00-am-high.png?enable-io=true&width=200"
+                        alt="Rising Horizons"></a>
+
+                <nav class="px-nav" id="px-nav">
+                    <ul class="px-menu">
+                        <li><a href="index.html">Home</a>
+                        </li>
+                        <li><a href="about-us.html">About Us</a>
+                        </li>
+                        <li><a href="services.html">Our Services</a>
+                        </li>
+                        <li><a href="testimonials.html">Testimonials</a>
+                        </li>
+                        <li><a href="blogs.html">Blogs</a>
+                        </li>
+                        <li><a href="contact-us.html">Contact</a>
+                        </li>
+                        <!-- <li><a href="contact-us.html">Contact Us</a></li> -->
+                    </ul>
+                </nav>
+
+                <div class="px-actions">
+                    <!-- <a class="px-search" href="#" aria-label="Search"><svg viewBox="0 0 24 24"
+                            style="fill:none;stroke:currentColor;stroke-width:2.500">
+                            <circle cx="10" cy="10" r="7" />
+                            <path d="m15 15 6 6" />
+                        </svg></a>
+                    <a class="px-cart" href="#" aria-label="Cart, 0 items"><svg viewBox="0 0 24 24">
+                            <path
+                                d="M1 3h4l1 3h17l-2.500 9H8L4 5H1zm8 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
+                        </svg><b>0</b></a> -->
+                    <a class="px-btn" href="contact-us.html">Free Consultation</a>
+                    <button class="px-toggle" aria-label="Menu" aria-controls="px-nav" aria-expanded="false"
+                        onclick="this.setAttribute('aria-expanded',document.getElementById('px-nav').classList.toggle('open'))">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="ct-banner">
+        <h1>Safeguarding Children and Young People Policy and Procedure</h1>
+    </section>
+    <main class="pol">
+        <article>
+            <p class="meta"><strong>Rising Horizons Occupational Therapy Services</strong><br>Document type: Policies
+                and procedures<br>Intended audience: Parents, schools, local authorities<br>Service type: Independent
+                Paediatric Occupational Therapy<br>Policy version: 1.0<br>Effective date: September 2026<br>Review date:
+                September 2027</p>
+            <h2 id="s1">Purpose</h2>
+            <p>Rising Horizons Occupational Therapy Services is committed to safeguarding and promoting the welfare of
+                all children and young people who access our services.</p>
+            <p>We recognise that safeguarding is everyone's responsibility. As an independent occupational therapy
+                service working with children, young people, parents/carers and education settings, we have a
+                professional responsibility to identify safeguarding concerns, respond appropriately, record concerns
+                accurately and share information when necessary to protect a child or young person.</p>
+            <p>This policy sets out the safeguarding arrangements that guide our practice. Our safeguarding practice is
+                informed by:</p>
+            <ul>
+                <li>current HCPC Standards of Proficiency for Occupational Therapists;</li>
+                <li>HCPC Standards of Conduct, Performance and Ethics;</li>
+                <li>Working Together to Safeguard Children 2026;</li>
+                <li>current Kent and Medway Safeguarding Children Multi-Agency Partnership (KSCMP) procedures;</li>
+                <li>relevant local authority safeguarding procedures;</li>
+                <li>relevant education-setting safeguarding procedures where we work within schools or colleges;</li>
+                <li>our confidentiality, data protection, lone-working and risk-management arrangements.</li>
+            </ul>
+            <h2 id="s2">Scope</h2>
+            <p>This policy applies to all children and young people receiving services from Rising Horizons, including
+                those seen:</p>
+            <ul>
+                <li>in their family home;</li>
+                <li>in schools, colleges and nurseries;</li>
+                <li>in clinics;</li>
+                <li>in community settings;</li>
+                <li>remotely/online;</li>
+                <li>through local authority or other commissioned work;</li>
+            </ul>
+            <p>It applies to safeguarding concerns identified during:</p>
+            <ul>
+                <li>occupational therapy assessment;</li>
+                <li>intervention;</li>
+                <li>parent/carer interviews;</li>
+                <li>school observations;</li>
+                <li>home visits;</li>
+                <li>telephone conversations;</li>
+                <li>email communication;</li>
+                <li>online consultations;</li>
+                <li>communication with other professionals.</li>
+            </ul>
+            <h2 id="s3">Our Safeguarding Responsibilities</h2>
+            <p>As a professional occupational therapy service, we are responsible for maintaining safe safeguarding
+                practice. We will:</p>
+            <ul>
+                <li>maintain appropriate safeguarding knowledge and training;</li>
+                <li>understand and follow relevant local safeguarding procedures;</li>
+                <li>remain alert to possible indicators of abuse or neglect;</li>
+                <li>listen to children and young people;</li>
+                <li>take concerns seriously;</li>
+                <li>record concerns accurately and promptly;</li>
+                <li>seek safeguarding advice where required;</li>
+                <li>make appropriate referrals;</li>
+                <li>share relevant information when necessary to safeguard a child;</li>
+                <li>maintain appropriate professional boundaries;</li>
+                <li>maintain confidentiality while recognising its safeguarding limitations;</li>
+                <li>participate appropriately in multi-agency working;</li>
+                <li>seek professional supervision and advice when appropriate;</li>
+                <li>maintain appropriate professional records;</li>
+                <li>review and update our safeguarding arrangements regularly.</li>
+            </ul>
+            <p>Where a safeguarding decision requires professional judgement, the responsible practitioner will ensure
+                that appropriate action is taken and documented.</p>
+            <h2 id="s4">Child-centred Safeguarding</h2>
+            <p>The welfare, safety, voice and best interests of the child will remain central to our safeguarding
+                practice. We will consider:</p>
+            <ul>
+                <li>the child's wishes and feelings;</li>
+                <li>their age and developmental stage;</li>
+                <li>communication needs;</li>
+                <li>disability and neurodevelopmental differences;</li>
+                <li>their ability to understand and communicate information;</li>
+                <li>their relationships and environment;</li>
+                <li>known vulnerabilities;</li>
+                <li>the potential impact of any action or inaction.</li>
+            </ul>
+            <p>Where a child communicates differently, we will make reasonable adjustments to support their
+                communication. A child's autism, ADHD, learning disability, developmental delay, communication
+                difficulty or behavioural presentation will not automatically be assumed to explain away changes in
+                behaviour, distress, injuries or other potential indicators of harm.</p>
+            <h2 id="s5">Recognising safeguarding concerns</h2>
+            <p>Safeguarding concerns may arise from:</p>
+            <ul>
+                <li>something a child tells us;</li>
+                <li>something a parent/carer tells us;</li>
+                <li>information from another professional;</li>
+                <li>direct observation;</li>
+                <li>changes in behaviour or presentation;</li>
+                <li>unexplained injuries;</li>
+                <li>concerns about the child's environment;</li>
+                <li>concerns about supervision or care;</li>
+                <li>concerns about exploitation;</li>
+                <li>concerns about online safety;</li>
+                <li>concerns about domestic abuse;</li>
+                <li>concerns about neglect;</li>
+                <li>concerns about sexual or physical abuse;</li>
+                <li>concerns about emotional abuse;</li>
+                <li>concerns about harmful sexual behaviour;</li>
+                <li>concerns about criminal exploitation;</li>
+                <li>concerns about trafficking;</li>
+                <li>concerns about radicalisation;</li>
+                <li>concerns regarding a person who has access to the child.</li>
+            </ul>
+            <p>We will consider safeguarding concerns in the context of the child's overall circumstances rather than
+                relying on a single indicator.</p>
+            <p>We will not attempt to conduct our own investigation into an allegation of abuse.</p>
+            <h2 id="s6">Immediate danger</h2>
+            <p>If we believe that a child is in immediate danger or there is an immediate risk of serious harm:</p>
+            <p class="urgent">We will contact the emergency services by calling 999 where emergency intervention is
+                required.</p>
+            <p>We will not delay emergency action while attempting to obtain consent, contact another professional or
+                complete documentation.</p>
+            <p>For children living in Kent, we will follow the current Kent safeguarding arrangements and referral
+                procedures.</p>
+            <h2 id="s7">Making a safeguarding referral</h2>
+            <p>Where we believe that a child may require safeguarding intervention, we will follow the safeguarding
+                procedures applicable to the child's local authority.</p>
+            <p>For a child living in Kent, we will use the current Kent and Medway Safeguarding Children Multi-Agency
+                Partnership procedures and relevant Kent children's services referral arrangements.</p>
+            <p>Where the child lives outside Kent, we will identify and follow the relevant local authority's
+                safeguarding arrangements. Where we are uncertain whether a concern requires referral, we will seek
+                appropriate professional safeguarding advice rather than ignoring or minimising the concern.</p>
+            <h2 id="s8">Consent and safeguarding</h2>
+            <p>We will normally seek appropriate consent when sharing information. However, safeguarding concerns may
+                require information to be shared without consent.</p>
+            <p>We may share information without consent where this is necessary and proportionate to protect a child or
+                another person from harm or where required by law or professional responsibility.</p>
+            <p>We will consider whether seeking consent could:</p>
+            <ul>
+                <li>place the child at greater risk;</li>
+                <li>place another person at risk;</li>
+                <li>compromise a safeguarding response;</li>
+                <li>result in evidence being lost;</li>
+                <li>otherwise undermine the child's safety.</li>
+            </ul>
+            <p>Where information is shared without consent, we will record:</p>
+            <ul>
+                <li>what information was shared;</li>
+                <li>with whom;</li>
+                <li>why it was shared;</li>
+                <li>whether consent was sought;</li>
+                <li>why consent was not sought, where applicable;</li>
+                <li>any professional advice received;</li>
+                <li>the outcome or next action where known.</li>
+            </ul>
+            <h2 id="s9">Confidentiality</h2>
+            <p>We respect the privacy and confidentiality of children, young people and families. However,
+                confidentiality is not absolute. We will explain to parents/carers, where appropriate, that information
+                may need to be shared where there is a safeguarding concern.</p>
+            <p>We will only share information that is:</p>
+            <ul>
+                <li>relevant;</li>
+                <li>necessary;</li>
+                <li>proportionate;</li>
+                <li>accurate;</li>
+                <li>shared with an appropriate person or agency.</li>
+            </ul>
+            <p>Our confidentiality arrangements are designed to protect personal information while allowing appropriate
+                information sharing where this is necessary to safeguard a child.</p>
+            <h2 id="s10">Safeguarding records</h2>
+            <p>Safeguarding records will be factual, objective and contemporaneous wherever reasonably possible.</p>
+            <h2 id="s11">Working with parents and carers</h2>
+            <p>We will work openly and respectfully with parents and carers wherever appropriate. However, we will not
+                automatically inform a parent/carer about a safeguarding concern before seeking advice where doing so
+                could increase the risk to the child or otherwise compromise safeguarding action.</p>
+            <p>Our priority will remain the safety and welfare of the child.</p>
+            <h2 id="s12">Working with schools and colleges</h2>
+            <p>When providing services within an educational setting, we will familiarise ourselves with the setting's
+                safeguarding arrangements and identify the relevant Designated Safeguarding Lead (DSL).</p>
+            <p>Where appropriate, safeguarding concerns will be communicated to the DSL. However, responsibility for
+                safeguarding does not transfer to the school simply because we are working on school premises.</p>
+            <p>Where a concern requires direct referral to children's social care or another agency, we will take
+                appropriate action.</p>
+            <p>Where Rising Horizons works within a school or college, the setting's safeguarding policy will also be
+                followed where applicable.</p>
+            <h2 id="s13">Home visits</h2>
+            <p>Before undertaking home visits, we will consider relevant risks.</p>
+            <p>During home visits, we will maintain appropriate professional boundaries and remain alert to any
+                environmental risks or unsafe conditions.</p>
+            <p>If we identify a safeguarding concern during a home visit, we will follow this policy and seek
+                appropriate advice.</p>
+            <p>If remaining at the property creates an immediate safety risk, the practitioner may end the visit and
+                seek appropriate assistance.</p>
+            <h2 id="s14">Professional boundaries</h2>
+            <p>Rising Horizons maintains clear professional boundaries with children, young people, parents/carers and
+                other professionals. We will:</p>
+            <ul>
+                <li>use professional communication channels;</li>
+                <li>maintain appropriate contact with families;</li>
+                <li>maintain appropriate physical and emotional boundaries;</li>
+                <li>avoid inappropriate gifts or financial arrangements;</li>
+                <li>maintain professional records;</li>
+                <li>ensure communication remains relevant to the child's care.</li>
+            </ul>
+            <h2 id="s15">Online safeguarding</h2>
+            <p>Where consultations or professional communication take place online, we will:</p>
+            <ul>
+                <li>use appropriate professional platforms;</li>
+                <li>maintain confidentiality;</li>
+                <li>maintain professional boundaries;</li>
+                <li>ensure appropriate parental/carer involvement where required;</li>
+                <li>consider who is present during the consultation;</li>
+                <li>avoid inappropriate direct communication with children;</li>
+                <li>record relevant safeguarding concerns;</li>
+                <li>follow the same safeguarding procedures as for face-to-face work.</li>
+            </ul>
+            <h2 id="s16">Safeguarding and neurodivergent children</h2>
+            <p>Rising Horizons works with children and young people who may have autism, ADHD, developmental
+                coordination difficulties, learning disabilities, communication difficulties and other additional needs.
+            </p>
+            <p>We recognise that some children may experience additional safeguarding vulnerabilities, including
+                difficulties with:</p>
+            <ul>
+                <li>communicating concerns;</li>
+                <li>recognising unsafe situations;</li>
+                <li>identifying inappropriate behaviour;</li>
+                <li>understanding social boundaries;</li>
+                <li>reporting abuse;</li>
+                <li>being understood when their communication is atypical.</li>
+            </ul>
+            <p>We will consider each child's individual communication and support needs when responding to safeguarding
+                concerns.</p>
+            <p>We will avoid interpreting safeguarding indicators solely as manifestations of neurodivergence or
+                disability.</p>
+            <h2 id="s17">Exploitation, online harm and radicalisation</h2>
+            <p>Safeguarding concerns may include:</p>
+            <ul>
+                <li>criminal exploitation;</li>
+                <li>sexual exploitation;</li>
+                <li>grooming;</li>
+                <li>trafficking;</li>
+                <li>online grooming;</li>
+                <li>harmful online content;</li>
+                <li>extremist or radicalising influences;</li>
+                <li>coercion;</li>
+                <li>peer-on-peer abuse.</li>
+            </ul>
+            <p>We will follow relevant local and national safeguarding procedures where such concerns arise.</p>
+            <h2 id="s18">Concerns about another professional or adult</h2>
+            <p>If we become concerned that an adult working with children may pose a safeguarding risk, we will seek
+                appropriate safeguarding advice. This may involve:</p>
+            <ul>
+                <li>the organisation's DSL;</li>
+                <li>children's social care;</li>
+                <li>the Local Authority Designated Officer (LADO);</li>
+                <li>police;</li>
+                <li>another appropriate safeguarding professional.</li>
+            </ul>
+            <p>Where a concern relates to a practitioner within Rising Horizons, appropriate external safeguarding and
+                regulatory processes will be followed.</p>
+            <h2 id="s19">Professional disagreement and escalation</h2>
+            <p>If we believe that another professional or organisation has not responded appropriately to a safeguarding
+                concern, we will respectfully challenge the decision and escalate where necessary.</p>
+            <p>Professional disagreement will not be allowed to delay action required to protect a child.</p>
+            <p>We will follow the relevant local safeguarding escalation and professional challenge procedures.</p>
+            <h2 id="s20">Safeguarding training</h2>
+            <p>We will maintain appropriate safeguarding knowledge and undertake safeguarding training relevant to our
+                work with children and young people.</p>
+            <p>Training will be refreshed in accordance with relevant professional and local requirements.</p>
+            <p>Evidence of safeguarding training and continuing professional development will be maintained as part of
+                our professional governance arrangements.</p>
+            <h2 id="s21">DBS and safer working</h2>
+            <p>Rising Horizons will maintain appropriate DBS and professional registration arrangements relevant to the
+                services provided.</p>
+            <p>Where a commissioning organisation, school or local authority requires additional checks, training or
+                safeguarding documentation, we will comply with those requirements where applicable.</p>
+            <h2 id="s22">Lone working</h2>
+            <p>Because Rising Horizons provides services in homes, schools and community settings, safeguarding is
+                considered alongside lone-working safety. We will maintain appropriate arrangements for:</p>
+            <ul>
+                <li>assessing risks before visits;</li>
+                <li>communicating visit details where necessary;</li>
+                <li>maintaining access to communication;</li>
+                <li>leaving unsafe environments;</li>
+                <li>reporting incidents;</li>
+                <li>responding to unexpected situations.</li>
+            </ul>
+            <p>Lone-working arrangements will complement, but never replace, safeguarding procedures.</p>
+            <h2 id="s23">Kent safeguarding arrangements</h2>
+            <p>For children living in Kent, we will follow the current Kent and Medway Safeguarding Children
+                Multi-Agency Partnership procedures. We will use the current Kent Children's Services referral
+                arrangements when a safeguarding concern requires referral.</p>
+            <p class="urgent">Immediate danger: 999</p>
+            <p>Current safeguarding contact details and referral arrangements will be checked regularly as local
+                procedures may change.</p>
+            <h2 id="s24">Children living outside Kent</h2>
+            <p>Where a child lives outside Kent, we will identify and follow the safeguarding arrangements of the
+                relevant local authority.</p>
+            <p>The location of the Rising Horizons business does not automatically determine which local authority
+                should respond to a safeguarding concern.</p>
+            <h2 id="s25">Policy review</h2>
+            <p>This policy will be reviewed at least annually and sooner if:</p>
+            <ul>
+                <li>legislation changes;</li>
+                <li>national safeguarding guidance changes;</li>
+                <li>KSCMP procedures change;</li>
+                <li>professional standards change;</li>
+                <li>there is a safeguarding incident;</li>
+                <li>learning from an incident identifies a need for change;</li>
+                <li>the nature of Rising Horizons' services changes.</li>
+            </ul>
+            <p>The policy will be updated to reflect current safeguarding requirements.</p>
+            <h2 id="s26">Our commitment</h2>
+            <p>Rising Horizons Occupational Therapy Services is committed to creating a safe, respectful and inclusive
+                environment in which children and young people are listened to, valued and protected.</p>
+            <p>Safeguarding is everyone's responsibility.</p>
+            <p>We will take safeguarding concerns seriously, respond appropriately and work with relevant professionals
+                and agencies to promote the safety and welfare of children and young people.</p>
+        </article>
+    </main>
+    <footer class="ft">
+        <svg class="ft-wave" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none">
+            <path d="M0 80V40Q150 0 300 40T600 40T900 40T1200 40V80Z" />
+        </svg>
+        <div class="ft-in">
+            <div><img class="ft-logo" alt="Rising Horizons"
+                    src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/chatgpt-image-apr-22-2026-09_36_00-am-high.png?enable-io=true&width=200">
+                <p>Paediatric occupational therapy for children and young people in Kent and Bexley.</p>
+            </div>
+            <div>
+                <h3>Quick links</h3>
+                <ul>
+                    <li><a href="about-us.html">About us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="blogs.html">Blog</a></li>
+                    <li><a href="contact-us.html">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="services.html">Initial assessments</a></li>
+                    <li><a href="services.html">Interventions</a></li>
+                    <li><a href="services.html">EHCP assessments and reports</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p><a href="mailto:info@risinghorizonsot.co.uk">info@risinghorizonsot.co.uk</a></p><a class="ft-btn"
+                    href="contact-us.html">Free Consultation</a>
+            </div>
+        </div>
+        <div class="ft-certs"><img alt="Royal College of Occupational Therapists"
+                src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/royal-college-of-occupational-therapy-rcot-logo-scaled-high.jpg?enable-io=true&crop=1.5151%3A1%2Coffset-y46&width=347"><img
+                alt="Professional certification"
+                src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/download-high.png?enable-io=true&width=347"><img
+                alt="HCPC registered"
+                src="https://primary.jwwb.nl/public/g/l/q/temp-fgfscgzudjogxztqnccz/hcpc-logo-high.jpg?enable-io=true&crop=1.0135%3A1&width=347">
+        </div>
+        <p class="ft-base">&copy; 2026 Rising Horizons | <a href="policies.html">Policies</a>
+            <!-- | <a href="#">Safeguarding</a> -->
+        </p>
+    </footer>
+
+    <script>
+        const header = document.querySelector('.px-header');
+        const topbar = document.querySelector('.px-top');
+
+        function onScroll() {
+            const h = topbar.offsetHeight;
+            header.style.top = -h + 'px';
+            header.classList.toggle('scrolled', window.scrollY > h);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        onScroll();
+
+        const dot = document.querySelector('.cursor-dot');
+        const DELAY = 120; // trailing delay in ms: higher = slower dot
+        let targetX = 0, targetY = 0, x = 0, y = 0, last = 0, frame = null, visible = false;
+
+        function follow(now) {
+            const ease = 1 - Math.exp(-Math.max(now - last, 0) / DELAY);
+            last = now;
+            x += (targetX - x) * ease;
+            y += (targetY - y) * ease;
+            dot.style.transform = `translate(${x}px, ${y}px)`;
+            const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.1;
+            frame = moving ? requestAnimationFrame(follow) : null;
+        }
+
+        document.addEventListener('pointermove', e => {
+            if (e.pointerType !== 'mouse') return;
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (!visible) {
+                x = targetX;
+                y = targetY;
+                visible = true;
+                dot.style.opacity = 1;
+            }
+            if (!frame) {
+                last = performance.now();
+                frame = requestAnimationFrame(follow);
+            }
+        });
+        document.documentElement.addEventListener('mouseleave', () => {
+            visible = false;
+            dot.style.opacity = 0;
+        });
+    </script>
+    <script>
+        // Close the mobile menu after an option is clicked
+        document.querySelectorAll('#px-nav a').forEach(a => a.addEventListener('click', () => {
+            document.getElementById('px-nav').classList.remove('open');
+            document.querySelector('.px-toggle').setAttribute('aria-expanded', 'false');
+        }));
+    </script>
+</body>
+
+</html>
